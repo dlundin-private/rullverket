@@ -12,7 +12,7 @@ Ett fysikpussel för barn 6–13 år. Varje bana har en eller flera bollar och e
 ## Filer
 - `public/index.html`, `style.css`: skal och utseende. Färger är CSS-variabler på `:root` med mörkt läge.
 - `public/motor.js`: spelmotorn. Bygger en Matter.js-värld av en bana plus placerade delar. Ingen DOM här, så samma fil körs i Node-testerna.
-- `public/spel.js`: gränssnittet: profiler, bankarta, samlingen, dra-och-släpp, körning, ritning på canvas, sparning i localStorage (`rullverket-v1`). När spelet körs som publicerad länk i claude.ai sparas samma data också i artefaktens databas under `data/users/<id>/rullverket` (fältet `json`), eftersom Claude-appen inte alltid behåller localStorage. Den nyaste versionen vinner (fältet `andrad`). Utan `window.claude` används bara localStorage.
+- `public/spel.js`: gränssnittet: profiler, bankarta, samlingen, ljud, dra-och-släpp, körning, ritning på canvas, sparning i localStorage (`rullverket-v1`). När spelet körs som publicerad länk i claude.ai sparas samma data också i artefaktens databas under `data/users/<id>/rullverket` (fältet `json`), eftersom Claude-appen inte alltid behåller localStorage. Den nyaste versionen vinner (fältet `andrad`). Utan `window.claude` används bara localStorage.
 - `public/banor.json`: alla banor. Det enda som behöver ändras för att lägga till en bana.
 - `public/vendor/matter.min.js`: Matter.js 0.19.0, låst version. Uppgradera inte utan att köra testerna.
 - `public/sw.js`: offline-cache. **Höj `VERSION` vid varje ändring**, annars visar installerade kopior den gamla versionen.
@@ -84,6 +84,14 @@ Spelaren låser upp kosmetiska saker med stjärnor: bollar, hattar, spår efter 
 - Ritningen: `SKAL` (bollar), `HATTAR`, `ritaSpar()` och `startaFest()` med `ritaPartikel()`. Bollen `tema` är temabollen från `ritaTemaboll()`.
 - Ny sak: lägg till en rad i `SAMLING` och en funktion i `SKAL` eller `HATTAR`, eller en gren i `ritaSpar()` eller `startaFest()`. Låt de dyraste kraven ligga under det totala antalet stjärnor, `banor.length * 3`.
 - Firandet visas inte om enheten har valt minskade rörelser (`prefers-reduced-motion`).
+
+## Ljud
+Allt ljud skapas med Web Audio i `Ljud` i `spel.js`. Det finns inga ljudfiler, så spelet fungerar offline utan extra cache.
+- Rull: brunt brus genom ett lågpassfilter, ett per boll. Det hörs bara när bollen rör vid något (`ljudKontakt`, fylls av `afterUpdate`) och blir starkare och ljusare med farten.
+- Studs: `collisionStart` på bollar ger en kort ton som beror på vad bollen träffar (vägg, trä, korg, fjäder, annan boll, maskin). Styrkan beror på farten in mot ytan. Under 0,8 hörs inget, och samma boll studsar högst var 70:e ms.
+- Korgträff: en liten melodi första gången varje boll kommer in i en korg (`ljudIKorg`).
+- `kopplaLjud(sim)` kopplas på varje ny simulering. Ljudet startar vid Starta, eftersom webbläsare kräver en tryckning innan ljud får spelas. Det tystnar när fliken döljs.
+- Ljudknappen sitter uppe till höger på banan. Valet sparas per spelare (`ljud: false` i profilen).
 
 ## Publicering
 GitHub Actions (`.github/workflows/pages.yml`) kör `npm test` vid varje push till `main` och publicerar sedan mappen `public/` på GitHub Pages. Misslyckas en bana publiceras ingenting. Adressen är https://rullverket.chandler.se (filen `public/CNAME`, DNS-posten pekar på `dlundin-private.github.io`). I repots inställningar ska Pages ha källan "GitHub Actions".

@@ -349,6 +349,7 @@
     $('#stjarnmal').innerHTML = `<b>★★★</b> ${delText(tre)}` + (tva > tre ? `<br><b>★★</b> ${delText(tva)}` : '');
     $('#resultat').hidden = true;
     $('#meddelande').hidden = true;
+    uppdateraLjudknapp();
     byggOm();
     visa('spel');
   }
@@ -537,6 +538,8 @@
     s.layout[bana.id] = placerade.map((p) => ({ ...p }));
     spara();
     sim = Motor.bygg(bana, placerade);
+    kopplaLjud(sim);
+    Ljud.starta();
     sparPunkter.clear();
     fest = [];
     lage = 'kor';
@@ -1267,6 +1270,154 @@
     c.save(); c.translate(x, y); ritaSkal(c, r, x / r, u.boll); ritaHatt(c, r, u.hatt); c.restore();
   }
 
+  /* ---------- Ljud ----------
+     Allt ljud skapas med Web Audio, så det finns inga ljudfiler och spelet fungerar offline.
+     Rull: brus genom ett lågpassfilter, starkare och ljusare ju fortare bollen rullar.
+     Studs: kort ton som beror på vad bollen träffar. Korgträff: en liten melodi första
+     gången varje boll hamnar i korgen. Av/på sparas per spelare (ljud i profilen). */
+  const Ljud = (function () {
+    let ac = null, master = null, brus = null;
+    const rull = new Map();          // boll-id → { gain, filter }
+    const senastStuds = new Map();   // boll-id → tid
+    function pa() { const s = aktiv(); return !s || s.ljud !== false; }
+    function starta() {
+      if (!pa()) return;
+      if (!ac) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ac = new AC();
+        master = ac.createGain();
+        master.gain.value = 0.7;
+        master.connect(ac.destination);
+        // brunt brus, två sekunder i slinga
+        brus = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+        const d = brus.getChannelData(0);
+        let sist = 0;
+        for (let i = 0; i < d.length; i++) { sist = (sist + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = sist * 3.5; }
+      }
+      if (ac.state === 'suspended') ac.resume();
+    }
+    function redo() { return ac && master && ac.state === 'running' && pa(); }
+    function ton(frekv, tid, styrka, form, glid) {
+      const t = ac.currentTime;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = form || 'sine';
+      o.frequency.setValueAtTime(frekv, t);
+      if (glid) o.frequency.exponentialRampToValueAtTime(frekv * glid, t + tid);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(styrka, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + tid);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + tid + 0.02);
+    }
+    function klick(styrka, frekv) {
+      const t = ac.currentTime;
+      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = brus; f.type = 'bandpass'; f.frequency.value = frekv; f.Q.value = 1.5;
+      g.gain.setValueAtTime(styrka, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+      s.connect(f); f.connect(g); g.connect(master);
+      s.start(t, Math.random()); s.stop(t + 0.08);
+    }
+    // Studs. fart är farten in mot ytan, i världsenheter per fysiksteg.
+    function studs(boll, annan, fart) {
+      if (!redo() || fart < 0.8) return;
+      const nu = ac.currentTime;
+      if (nu - (senastStuds.get(boll.id) || 0) < 0.07) return;
+      senastStuds.set(boll.id, nu);
+      const s = Math.min(0.5, 0.06 + fart * 0.045);
+      const rv = annan.rv || {};
+      if (rv.typ === 'fjader') ton(260, 0.32, 0.3, 'triangle', 2.6);                  // boing
+      else if (rv.roll === 'boll') ton(1250, 0.05, s * 0.7, 'triangle');              // klick mellan bollar
+      else if (rv.roll === 'korg') { ton(520, 0.12, s * 0.6, 'triangle'); klick(s * 0.5, 1400); }
+      else if (rv.roll === 'vagg' || rv.typ === 'lucka') { ton(150, 0.11, s, 'sine', 0.7); klick(s * 0.6, 700); }
+      else if (rv.typ === 'motor' || rv.typ === 'band' || rv.typ === 'snurra' || rv.roll === 'hiss' || rv.roll === 'knapp') { ton(330, 0.07, s * 0.6, 'square', 0.8); }
+      else { ton(420, 0.08, s * 0.8, 'triangle', 0.85); klick(s * 0.5, 2000); }      // trä: plankor, ramper, lådor
+    }
+    function korg() {
+      if (!redo()) return;
+      [784, 988, 1319].forEach((f, i) => setTimeout(() => { if (redo()) ton(f, 0.35, 0.22, 'triangle'); }, i * 85));
+    }
+    // Rullbrus för varje boll som rör vid något. Anropas en gång per bildruta.
+    function uppdatera(bollar, kontakt) {
+      if (!ac || !master) return;
+      const t = ac.currentTime;
+      const aktivaIds = new Set();
+      if (bollar && redo()) for (const b of bollar) {
+        aktivaIds.add(b.id);
+        let r = rull.get(b.id);
+        if (!r) {
+          const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+          s.buffer = brus; s.loop = true; f.type = 'lowpass'; f.Q.value = 3; g.gain.value = 0;
+          s.connect(f); f.connect(g); g.connect(master);
+          s.start(t, Math.random() * 2);
+          r = { s, f, g };
+          rull.set(b.id, r);
+        }
+        const fart = Math.hypot(b.velocity.x, b.velocity.y);
+        const mal = kontakt.has(b.id) && fart > 0.3 ? Math.min(0.35, fart * 0.045) : 0;
+        r.g.gain.setTargetAtTime(mal, t, 0.04);
+        r.f.frequency.setTargetAtTime(120 + Math.min(fart, 12) * 55, t, 0.05);
+      }
+      for (const [id, r] of rull) if (!aktivaIds.has(id)) {
+        r.g.gain.setTargetAtTime(0, t, 0.03);
+        if (!bollar) { try { r.s.stop(t + 0.2); } catch (e) { /* redan stoppad */ } rull.delete(id); }
+      }
+    }
+    function tyst() { uppdatera(null); senastStuds.clear(); }
+    document.addEventListener('visibilitychange', () => {
+      if (!ac) return;
+      if (document.hidden) ac.suspend(); else if (pa()) ac.resume();
+    });
+    return { starta, studs, korg, uppdatera, tyst, pa };
+  })();
+
+  // Kopplar en ny simulering till ljudet: studsar, kontakt för rullbruset och korgträffar.
+  let ljudKontakt = new Set(), ljudIKorg = new Set();
+  function kopplaLjud(s) {
+    ljudKontakt = new Set(); ljudIKorg = new Set();
+    const arBoll = (k) => k.rv && k.rv.roll === 'boll';
+    Matter.Events.on(s.engine, 'collisionStart', (e) => {
+      for (const p of e.pairs) {
+        const a = p.bodyA.parent || p.bodyA, b = p.bodyB.parent || p.bodyB;
+        if (!arBoll(a) && !arBoll(b)) continue;
+        const [boll, annan] = arBoll(a) ? [a, b] : [b, a];
+        const n = p.collision.normal;
+        const rel = { x: boll.velocity.x - annan.velocity.x, y: boll.velocity.y - annan.velocity.y };
+        Ljud.studs(boll, annan, Math.abs(rel.x * n.x + rel.y * n.y));
+      }
+    });
+    Matter.Events.on(s.engine, 'afterUpdate', () => {
+      ljudKontakt.clear();
+      for (const p of s.engine.pairs.list) {
+        if (!p.isActive) continue;
+        const a = p.bodyA.parent || p.bodyA, b = p.bodyB.parent || p.bodyB;
+        if (arBoll(a)) ljudKontakt.add(a.id);
+        if (arBoll(b)) ljudKontakt.add(b.id);
+      }
+      for (const boll of s.bollar) {
+        if (ljudIKorg.has(boll.id)) continue;
+        const q = boll.position;
+        if (s.korgar.some((r) => q.x > r.x1 && q.x < r.x2 && q.y > r.y1 && q.y < r.y2)) { ljudIKorg.add(boll.id); Ljud.korg(); }
+      }
+    });
+  }
+
+  function uppdateraLjudknapp() {
+    const p = Ljud.pa();
+    $('#ljud').textContent = p ? '🔊' : '🔇';
+    $('#ljud').setAttribute('aria-pressed', String(p));
+    $('#ljud').setAttribute('aria-label', p ? 'Stäng av ljudet' : 'Sätt på ljudet');
+  }
+  $('#ljud').onclick = () => {
+    const s = aktiv();
+    if (!s) return;
+    s.ljud = s.ljud === false;
+    spara();
+    if (s.ljud) Ljud.starta(); else Ljud.tyst();
+    uppdateraLjudknapp();
+  };
+
   /* ---------- Huvudslinga med fast tidssteg ---------- */
   let senast = performance.now(), ack = 0;
   function slinga(t) {
@@ -1282,6 +1433,7 @@
       if (drag && drag.flyttad) fel = Motor.iVagen(bana, placerade);
       rita(dt);
     }
+    Ljud.uppdatera(!$('#spel').hidden && lage === 'kor' && sim ? sim.bollar : null, ljudKontakt);
     if (!$('#samling').hidden) ritaForhands();
     requestAnimationFrame(slinga);
   }
