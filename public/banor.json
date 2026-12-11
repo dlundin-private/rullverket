@@ -1278,6 +1278,792 @@
         {"typ": "vikt", "x": 480, "y": 50, "vinkel": 0},
         {"typ": "planka", "x": 300, "y": 250, "vinkel": 5}
       ]
+    },
+    {
+      "id": "bromsen",
+      "namn": "Bromsen",
+      "tips": "Bollen åker för fort och flyger förbi korgen. Kan du bromsa den?",
+      "delar": {"band": 1, "kort": 1},
+      "stjarnor": [1, 2],
+      "foremal": [
+        {"typ": "boll", "x": 40, "y": 90},
+        {"typ": "vagg", "x": 205, "y": 265, "b": 498, "h": 16, "vinkel": 38.5},
+        {"typ": "vagg", "x": 10, "y": 150, "b": 20, "h": 300},
+        {"typ": "vagg", "x": 250, "y": 450, "b": 500, "h": 20},
+        {"typ": "vagg", "x": 510, "y": 436.5, "b": 64, "h": 16, "vinkel": -21},
+        {"typ": "korg", "x": 620, "y": 590, "b": 160, "h": 150},
+        {"typ": "vagg", "x": 850, "y": 450, "b": 300, "h": 20}
+      ],
+      "losning": [
+        {"typ": "band", "x": 800, "y": 425, "vinkel": 0, "vand": true}
+      ]
+    },
+    {
+      "id": "krocken",
+      "namn": "Krocken",
+      "tips": "Den andra bollen ligger stilla. Knuffa till den med din boll!",
+      "delar": {"planka": 2},
+      "stjarnor": [1, 2],
+      "foremal": [
+        {"typ": "boll", "x": 40, "y": 60},
+        {"typ": "vagg", "x": 145, "y": 125, "b": 285, "h": 16, "vinkel": 18.4},
+        {"typ": "vagg", "x": 10, "y": 150, "b": 20, "h": 300},
+        {"typ": "vagg", "x": 350, "y": 135, "b": 20, "h": 270},
+        {"typ": "vagg", "x": 282, "y": 225, "b": 14, "h": 110},
+        {"typ": "vagg", "x": 580, "y": 410, "b": 360, "h": 20},
+        {"typ": "boll", "x": 540, "y": 382},
+        {"typ": "korg", "x": 870, "y": 590, "b": 200, "h": 90},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 330, "y": 360, "vinkel": 25}
+      ]
+    },
+    {
+      "id": "skjutaren",
+      "namn": "Skjutaren",
+      "tips": "Bollen ligger helt stilla. Låt något tungt glida ner och knuffa iväg den!",
+      "delar": {"vikt": 1, "planka": 1},
+      "stjarnor": [1, 2],
+      "foremal": [
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 300, "y": 310, "b": 300, "h": 20},
+        {"typ": "boll", "x": 420, "y": 282},
+        {"typ": "vagg", "x": 500, "y": 590, "b": 1000, "h": 20},
+        {"typ": "korg", "x": 800, "y": 580, "b": 300, "h": 90},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 260, "y": 180, "vinkel": 20},
+        {"typ": "vikt", "x": 240, "y": 120, "vinkel": 0}
+      ]
+    },
+    {
+      "id": "ladbandet",
+      "namn": "Lådbandet",
+      "tips": "Lådan kan trycka på knappen. Ett band kan bära lådor också!",
+      "delar": {"band": 1, "kort": 1},
+      "stjarnor": [1, 2],
+      "foremal": [
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "boll", "x": 50, "y": 90},
+        {"typ": "vagg", "x": 145, "y": 140, "b": 277, "h": 16, "vinkel": 12.5},
+        {"typ": "lucka", "id": "g", "x": 285, "y": 130, "b": 16, "h": 80},
+        {"typ": "vagg", "x": 520, "y": 231, "b": 494, "h": 16, "vinkel": 13.8},
+        {"typ": "korg", "x": 860, "y": 380, "b": 180, "h": 80},
+        {"typ": "vagg", "x": 860, "y": 490, "b": 204, "h": 200},
+        {"typ": "lada", "x": 200, "y": 300, "b": 50, "h": 50},
+        {"typ": "vagg", "x": 200, "y": 510, "b": 380, "h": 20},
+        {"typ": "vagg", "x": 470, "y": 430, "b": 200, "h": 20},
+        {"typ": "knapp", "x": 430, "y": 420, "b": 100, "oppnar": "g"},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "band", "x": 280, "y": 450, "vinkel": -20}
+      ]
+    },
+    {
+      "id": "fallluckan",
+      "namn": "Fallluckan",
+      "tips": "Bollen står på en lucka. Tryck på knappen, så faller den ner!",
+      "delar": {"vikt": 1, "kort": 1},
+      "stjarnor": [1, 2],
+      "foremal": [
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 60, "y": 150, "b": 16, "h": 100},
+        {"typ": "vagg", "x": 180, "y": 150, "b": 16, "h": 100},
+        {"typ": "lucka", "id": "f", "x": 120, "y": 200, "b": 140, "h": 14},
+        {"typ": "boll", "x": 120, "y": 175},
+        {"typ": "vagg", "x": 330, "y": 510, "b": 640, "h": 20},
+        {"typ": "korg", "x": 800, "y": 590, "b": 280, "h": 90},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 600, "y": 300, "b": 160, "h": 20},
+        {"typ": "knapp", "x": 600, "y": 290, "b": 100, "oppnar": "f"}
+      ],
+      "losning": [
+        {"typ": "vikt", "x": 600, "y": 200, "vinkel": 0},
+        {"typ": "kort", "x": 130, "y": 420, "vinkel": 20}
+      ]
+    },
+    {
+      "id": "nedfarden",
+      "namn": "Nedfärden",
+      "tips": "Hissen åker ner förbi en öppning. Hur får du bollen att kliva av där?",
+      "delar": {"kort": 1, "planka": 1},
+      "stjarnor": [1, 2],
+      "foremal": [
+        {"typ": "vagg", "x": 80, "y": 310, "b": 16, "h": 540},
+        {"typ": "vagg", "x": 220, "y": 190, "b": 16, "h": 300},
+        {"typ": "vagg", "x": 220, "y": 525, "b": 16, "h": 110},
+        {"typ": "hiss", "x": 150, "y": 150, "b": 110, "dy": 350, "tid": 4},
+        {"typ": "boll", "x": 150, "y": 124},
+        {"typ": "vagg", "x": 434, "y": 509, "b": 417, "h": 16, "vinkel": 8.6},
+        {"typ": "korg", "x": 770, "y": 590, "b": 240, "h": 50},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "kort", "x": 160, "y": 430, "vinkel": 20}
+      ]
+    },
+    {
+      "id": "hoga-ladan",
+      "namn": "Höga lådan",
+      "tips": "Den höga lådan kan välta ner på knappen. Träffa den högt upp!",
+      "delar": {"planka": 1, "kort": 1},
+      "stjarnor": [1, 2],
+      "foremal": [
+        {"typ": "boll", "x": 430, "y": 40},
+        {"typ": "vagg", "x": 300, "y": 300, "b": 20, "h": 600},
+        {"typ": "lucka", "id": "g", "x": 405, "y": 452, "b": 190, "h": 14},
+        {"typ": "vagg", "x": 570, "y": 455, "b": 140, "h": 20},
+        {"typ": "lada", "x": 520, "y": 360, "b": 16, "h": 170},
+        {"typ": "vagg", "x": 660, "y": 400, "b": 80, "h": 110},
+        {"typ": "knapp", "x": 660, "y": 345, "b": 70, "oppnar": "g"},
+        {"typ": "korg", "x": 405, "y": 590, "b": 170, "h": 100},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 422, "y": 341, "vinkel": 30}
+      ]
+    },
+    {
+      "id": "studsladan",
+      "namn": "Studslådan",
+      "tips": "Knappen sitter högt. Kan lådan studsa upp dit?",
+      "delar": {"fjader": 1, "kort": 1},
+      "stjarnor": [1, 2],
+      "foremal": [
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "boll", "x": 50, "y": 80},
+        {"typ": "vagg", "x": 105, "y": 120, "b": 194, "h": 16, "vinkel": 11.9},
+        {"typ": "lucka", "id": "g", "x": 212, "y": 105, "b": 14, "h": 70},
+        {"typ": "vagg", "x": 320, "y": 216, "b": 282, "h": 16, "vinkel": 31.7},
+        {"typ": "korg", "x": 450, "y": 590, "b": 220, "h": 80},
+        {"typ": "vagg", "x": 640, "y": 320, "b": 160, "h": 20},
+        {"typ": "knapp", "x": 645, "y": 310, "b": 140, "oppnar": "g"},
+        {"typ": "vagg", "x": 553, "y": 250, "b": 14, "h": 160},
+        {"typ": "lada", "x": 830, "y": 340, "b": 50, "h": 50},
+        {"typ": "vagg", "x": 780, "y": 570, "b": 420, "h": 20},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "fjader", "x": 830, "y": 500, "vinkel": -15}
+      ]
+    },
+    {
+      "id": "ladhissen",
+      "namn": "Lådhissen",
+      "tips": "Knappen startar hissen. Lådan åker upp och öppnar locket på korgen.",
+      "delar": {"planka": 2, "kort": 1},
+      "stjarnor": [1, 2],
+      "foremal": [
+        {"typ": "vagg", "x": 10, "y": 250, "b": 20, "h": 500},
+        {"typ": "boll", "x": 40, "y": 60},
+        {"typ": "vagg", "x": 130, "y": 120, "b": 253, "h": 16, "vinkel": 18.4},
+        {"typ": "vagg", "x": 575, "y": 360, "b": 250, "h": 20},
+        {"typ": "knapp", "x": 600, "y": 350, "b": 80, "oppnar": "h"},
+        {"typ": "korg", "x": 720, "y": 590, "b": 160, "h": 80},
+        {"typ": "vagg", "x": 634, "y": 480, "b": 12, "h": 60},
+        {"typ": "vagg", "x": 806, "y": 480, "b": 12, "h": 60},
+        {"typ": "lucka", "id": "l", "x": 720, "y": 505, "b": 160, "h": 10},
+        {"typ": "hiss", "x": 900, "y": 540, "b": 110, "dy": -300, "tid": 3, "vantar": "h"},
+        {"typ": "lada", "x": 900, "y": 512, "b": 40, "h": 40},
+        {"typ": "vagg", "x": 836, "y": 340, "b": 12, "h": 520},
+        {"typ": "vagg", "x": 964, "y": 340, "b": 12, "h": 520},
+        {"typ": "vagg", "x": 900, "y": 185, "b": 140, "h": 12},
+        {"typ": "knapp", "x": 900, "y": 199, "b": 90, "oppnar": "l"},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 320, "y": 230, "vinkel": 30},
+        {"typ": "planka", "x": 430, "y": 320, "vinkel": 20}
+      ]
+    },
+    {
+      "id": "kapplopningen",
+      "namn": "Kapplöpningen",
+      "tips": "När den andra bollen når knappen försvinner bron. Hinner din boll över först?",
+      "delar": {"planka": 1, "kort": 1},
+      "stjarnor": [1, 2],
+      "foremal": [
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "boll", "x": 240, "y": 40},
+        {"typ": "vagg", "x": 165, "y": 205, "b": 177, "h": 16, "vinkel": -16.4},
+        {"typ": "vagg", "x": 335, "y": 205, "b": 177, "h": 16, "vinkel": 16.4},
+        {"typ": "vagg", "x": 310, "y": 340, "b": 585, "h": 16, "vinkel": 7.9},
+        {"typ": "lucka", "id": "b", "x": 680, "y": 385, "b": 160, "h": 20},
+        {"typ": "korg", "x": 860, "y": 590, "b": 200, "h": 100},
+        {"typ": "vagg", "x": 760, "y": 500, "b": 12, "h": 200},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600},
+        {"typ": "boll", "x": 350, "y": 80},
+        {"typ": "band", "x": 550, "y": 110, "b": 440},
+        {"typ": "korg", "x": 905, "y": 300, "b": 130, "h": 60},
+        {"typ": "vagg", "x": 905, "y": 330, "b": 154, "h": 40},
+        {"typ": "knapp", "x": 905, "y": 300, "b": 100, "oppnar": "b"}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 242, "y": 140, "vinkel": 45}
+      ]
+    },
+    {
+      "id": "sallet",
+      "namn": "Sållet",
+      "tips": "Den lilla bollen ramlar genom hålet. Den stora rullar över. Båda behöver hjälp!",
+      "delar": {"band": 1, "kort": 1},
+      "stjarnor": [2, 2],
+      "foremal": [
+        {"typ": "vagg", "x": 10, "y": 250, "b": 20, "h": 500},
+        {"typ": "boll", "x": 60, "y": 135, "r": 26},
+        {"typ": "boll", "x": 280, "y": 195, "r": 14},
+        {"typ": "vagg", "x": 170, "y": 195, "b": 328, "h": 16, "vinkel": 12.3},
+        {"typ": "vagg", "x": 505, "y": 268, "b": 277, "h": 16, "vinkel": 13.3},
+        {"typ": "vagg", "x": 290, "y": 455, "b": 143, "h": 16, "vinkel": 12.1},
+        {"typ": "vagg", "x": 450, "y": 455, "b": 182, "h": 16, "vinkel": -9.5},
+        {"typ": "korg", "x": 680, "y": 590, "b": 200, "h": 110}
+      ],
+      "losning": [
+        {"typ": "band", "x": 340, "y": 440, "vinkel": 0},
+        {"typ": "kort", "x": 790, "y": 360, "vinkel": 90}
+      ]
+    },
+    {
+      "id": "takluckan",
+      "namn": "Takluckan",
+      "tips": "Knappen öppnar luckan i taket. Kan bollen studsa upp genom hålet till korgarna där uppe?",
+      "delar": {"fjader": 1, "planka": 1},
+      "stjarnor": [1, 2],
+      "foremal": [
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600},
+        {"typ": "boll", "x": 50, "y": 330},
+        {"typ": "vagg", "x": 130, "y": 410, "b": 268, "h": 16, "vinkel": 26.6},
+        {"typ": "vagg", "x": 330, "y": 480, "b": 160, "h": 20},
+        {"typ": "knapp", "x": 330, "y": 470, "b": 80, "oppnar": "t"},
+        {"typ": "vagg", "x": 485, "y": 496, "b": 172, "h": 16, "vinkel": 9.4},
+        {"typ": "vagg", "x": 645, "y": 590, "b": 170, "h": 20},
+        {"typ": "vagg", "x": 566, "y": 560, "b": 12, "h": 80},
+        {"typ": "vagg", "x": 736, "y": 500, "b": 16, "h": 180},
+        {"typ": "vagg", "x": 290, "y": 300, "b": 580, "h": 16},
+        {"typ": "lucka", "id": "t", "x": 650, "y": 300, "b": 140, "h": 16},
+        {"typ": "vagg", "x": 855, "y": 300, "b": 270, "h": 16},
+        {"typ": "korg", "x": 860, "y": 292, "b": 200, "h": 70},
+        {"typ": "korg", "x": 420, "y": 292, "b": 240, "h": 70}
+      ],
+      "losning": [
+        {"typ": "fjader", "x": 630, "y": 562, "vinkel": 0}
+      ]
+    },
+    {
+      "id": "takhjulet",
+      "namn": "Takhjulet",
+      "tips": "Studsa bollen rakt upp. Ett hjul under taket kan skjuta in den i tunneln!",
+      "delar": {"fjader": 1, "motor": 1, "kort": 1},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "vagg", "x": 780, "y": 112, "b": 440, "h": 224},
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600},
+        {"typ": "boll", "x": 50, "y": 505},
+        {"typ": "vagg", "x": 105, "y": 540, "b": 194, "h": 16, "vinkel": 11.9},
+        {"typ": "vagg", "x": 375, "y": 575, "b": 370, "h": 30},
+        {"typ": "vagg", "x": 620, "y": 435, "b": 120, "h": 290},
+        {"typ": "korg", "x": 840, "y": 590, "b": 280, "h": 90},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "fjader", "x": 500, "y": 556, "vinkel": 5},
+        {"typ": "motor", "x": 480, "y": 210, "vinkel": 0, "vand": true}
+      ]
+    },
+    {
+      "id": "kedjereaktionen",
+      "namn": "Kedjereaktionen",
+      "tips": "Den ena bollen trycker på knappen och lådan faller på gungan. Vart flyger den andra bollen?",
+      "delar": {"planka": 1, "kort": 1, "band": 1},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600},
+        {"typ": "boll", "x": 950, "y": 50},
+        {"typ": "vagg", "x": 875, "y": 110, "b": 244, "h": 16, "vinkel": 160.8},
+        {"typ": "vagg", "x": 700, "y": 105, "b": 12, "h": 90},
+        {"typ": "vagg", "x": 600, "y": 310, "b": 180, "h": 20},
+        {"typ": "knapp", "x": 610, "y": 300, "b": 90, "oppnar": "s"},
+        {"typ": "vagg", "x": 440, "y": 270, "b": 12, "h": 120},
+        {"typ": "gunga", "x": 260, "y": 470, "b": 240, "vinkel": 14},
+        {"typ": "vagg", "x": 380, "y": 530, "b": 30, "h": 20},
+        {"typ": "vagg", "x": 165, "y": 525, "b": 40, "h": 30},
+        {"typ": "vagg", "x": 394, "y": 470, "b": 12, "h": 90},
+        {"typ": "boll", "x": 358, "y": 462},
+        {"typ": "lucka", "id": "s", "x": 170, "y": 200, "b": 80, "h": 12},
+        {"typ": "lada", "x": 170, "y": 169, "b": 50, "h": 50, "tung": true},
+        {"typ": "korg", "x": 520, "y": 590, "b": 180, "h": 90}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 710, "y": 240, "vinkel": -20},
+        {"typ": "kort", "x": 340, "y": 260, "vinkel": -30}
+      ]
+    },
+    {
+      "id": "stora-verkstan",
+      "namn": "Stora verkstan",
+      "tips": "En enda knapp startar allt. Få lådan dit, och hjälp sedan båda bollarna hela vägen!",
+      "delar": {"band": 1, "motor": 1, "planka": 1},
+      "stjarnor": [3, 3],
+      "foremal": [
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 500, "y": 575, "b": 980, "h": 30},
+        {"typ": "vagg", "x": 60, "y": 150, "b": 16, "h": 100},
+        {"typ": "vagg", "x": 200, "y": 150, "b": 16, "h": 100},
+        {"typ": "lucka", "id": "h", "x": 130, "y": 200, "b": 140, "h": 14},
+        {"typ": "boll", "x": 130, "y": 175},
+        {"typ": "vagg", "x": 160, "y": 365, "b": 212, "h": 16, "vinkel": 19.3},
+        {"typ": "korg", "x": 450, "y": 470, "b": 160, "h": 60},
+        {"typ": "vagg", "x": 450, "y": 518, "b": 184, "h": 84},
+        {"typ": "knapp", "x": 600, "y": 560, "b": 90, "oppnar": "h"},
+        {"typ": "lada", "x": 780, "y": 300, "b": 50, "h": 30},
+        {"typ": "hiss", "x": 900, "y": 540, "b": 100, "dy": -370, "tid": 3, "vantar": "h"},
+        {"typ": "boll", "x": 900, "y": 514},
+        {"typ": "vagg", "x": 842, "y": 380, "b": 16, "h": 360},
+        {"typ": "vagg", "x": 958, "y": 330, "b": 16, "h": 460},
+        {"typ": "korg", "x": 665, "y": 220, "b": 320, "h": 70},
+        {"typ": "vagg", "x": 665, "y": 232, "b": 344, "h": 12},
+        {"typ": "vagg", "x": 495, "y": 130, "b": 14, "h": 180}
+      ],
+      "losning": [
+        {"typ": "band", "x": 760, "y": 555, "vinkel": 0, "vand": true},
+        {"typ": "motor", "x": 900, "y": 98, "vinkel": 0},
+        {"typ": "planka", "x": 290, "y": 400, "vinkel": 0}
+      ]
+    },
+    {
+      "id": "smorgasen",
+      "namn": "Smörgåsen",
+      "tips": "Bollarna studsar över sjön som flata stenar. Knappen i korgen släpper nästa boll.",
+      "delar": {"fjader": 1, "planka": 1},
+      "stjarnor": [1, 2],
+      "foremal": [
+        {"typ": "boll", "x": 60, "y": 250},
+        {"typ": "boll", "x": 60, "y": 100},
+        {"typ": "lucka", "id": "s", "x": 60, "y": 130, "b": 60, "h": 12},
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "fjader", "x": 60, "y": 560, "vinkel": 6},
+        {"typ": "vagg", "x": 380, "y": 500, "b": 30, "h": 200},
+        {"typ": "fjader", "x": 500, "y": 560, "vinkel": 10},
+        {"typ": "fjader", "x": 580, "y": 560, "vinkel": 10},
+        {"typ": "fjader", "x": 660, "y": 560, "vinkel": 10},
+        {"typ": "vagg", "x": 740, "y": 500, "b": 30, "h": 200},
+        {"typ": "korg", "x": 880, "y": 590, "b": 200, "h": 90},
+        {"typ": "knapp", "x": 880, "y": 590, "b": 160, "oppnar": "s"},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "fjader", "x": 260, "y": 550, "vinkel": 12}
+      ]
+    },
+    {
+      "id": "brickraden",
+      "namn": "Brickraden",
+      "tips": "Bollen knuffar den första brickan. Brickorna faller och golvet under bollen öppnas!",
+      "delar": {"planka": 2, "kort": 1},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "boll", "x": 50, "y": 60},
+        {"typ": "vagg", "x": 10, "y": 200, "b": 20, "h": 400},
+        {"typ": "vagg", "x": 75, "y": 100, "b": 130, "h": 16, "vinkel": 14},
+        {"typ": "vagg", "x": 195, "y": 70, "b": 16, "h": 140},
+        {"typ": "lucka", "id": "d", "x": 405, "y": 268, "b": 250, "h": 16, "vinkel": 0},
+        {"typ": "vagg", "x": 685, "y": 268, "b": 310, "h": 16},
+        {"typ": "lada", "x": 545, "y": 205, "b": 10, "h": 110, "vinkel": 0},
+        {"typ": "lada", "x": 600, "y": 205, "b": 10, "h": 110, "vinkel": 0},
+        {"typ": "lada", "x": 655, "y": 205, "b": 10, "h": 110, "vinkel": 0},
+        {"typ": "lada", "x": 710, "y": 205, "b": 10, "h": 110, "vinkel": 0},
+        {"typ": "lada", "x": 765, "y": 205, "b": 10, "h": 110, "vinkel": 0},
+        {"typ": "knapp", "x": 820, "y": 260, "b": 40, "oppnar": "d", "vinkel": 0},
+        {"typ": "vagg", "x": 500, "y": 440, "b": 240, "h": 16, "vinkel": -12},
+        {"typ": "korg", "x": 820, "y": 590, "b": 240, "h": 80},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 210, "y": 225, "vinkel": 25},
+        {"typ": "planka", "x": 520, "y": 365, "vinkel": 20}
+      ]
+    },
+    {
+      "id": "ladstudsen",
+      "namn": "Lådstudsen",
+      "tips": "Bollen släpper lådan. Kan lådan studsa upp och trycka på knappen i taket?",
+      "delar": {"fjader": 1, "planka": 1, "kort": 1},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "boll", "x": 50, "y": 50},
+        {"typ": "vagg", "x": 10, "y": 200, "b": 20, "h": 400},
+        {"typ": "vagg", "x": 160, "y": 110, "b": 260, "h": 16, "vinkel": 14},
+        {"typ": "vagg", "x": 330, "y": 170, "b": 80, "h": 16},
+        {"typ": "vagg", "x": 475, "y": 170, "b": 90, "h": 16},
+        {"typ": "knapp", "x": 400, "y": 172, "b": 60, "oppnar": "a"},
+        {"typ": "lucka", "id": "c", "x": 565, "y": 206, "b": 90, "h": 12},
+        {"typ": "vagg", "x": 526, "y": 190, "b": 12, "h": 44},
+        {"typ": "vagg", "x": 614, "y": 170, "b": 12, "h": 84},
+        {"typ": "lucka", "id": "a", "x": 770, "y": 262, "b": 80, "h": 12},
+        {"typ": "lada", "x": 770, "y": 236, "b": 40, "h": 40},
+        {"typ": "vagg", "x": 770, "y": 172, "b": 180, "h": 16},
+        {"typ": "knapp", "x": 770, "y": 190, "b": 110, "oppnar": "c"},
+        {"typ": "korg", "x": 230, "y": 590, "b": 220, "h": 80},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "fjader", "x": 770, "y": 470, "vinkel": 0},
+        {"typ": "planka", "x": 520, "y": 330, "vinkel": -25}
+      ]
+    },
+    {
+      "id": "silen",
+      "namn": "Silen",
+      "tips": "Den lilla bollen ramlar genom springan. Den stora rullar över. Båda ska i en korg!",
+      "delar": {"band": 1, "fjader": 1, "planka": 1},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "boll", "x": 60, "y": 80.20416941062706, "r": 24},
+        {"typ": "boll", "x": 120, "y": 98.51042352656765, "r": 12},
+        {"typ": "vagg", "x": 10, "y": 200, "b": 20, "h": 400},
+        {"typ": "vagg", "x": 210, "y": 127.96980470047853, "b": 380, "h": 16, "vinkel": 6},
+        {"typ": "vagg", "x": 497, "y": 158.13472022172766, "b": 126, "h": 16, "vinkel": 6},
+        {"typ": "vagg", "x": 400, "y": 470, "b": 320, "h": 16, "vinkel": 2},
+        {"typ": "vagg", "x": 553, "y": 322, "b": 14, "h": 286},
+        {"typ": "korg", "x": 140, "y": 590, "b": 180, "h": 80},
+        {"typ": "vagg", "x": 895, "y": 465, "b": 190, "h": 250},
+        {"typ": "korg", "x": 897, "y": 340, "b": 150, "h": 70},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "band", "x": 400, "y": 450, "vinkel": 2, "vand": true},
+        {"typ": "fjader", "x": 670, "y": 385, "vinkel": 35}
+      ]
+    },
+    {
+      "id": "ladkastet",
+      "namn": "Lådkastet",
+      "tips": "Knappen ligger i korgen. Då faller den tunga lådan på gungan!",
+      "delar": {"planka": 2, "kort": 1},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "boll", "x": 50, "y": 50},
+        {"typ": "vagg", "x": 10, "y": 200, "b": 20, "h": 400},
+        {"typ": "vagg", "x": 120, "y": 105, "b": 190, "h": 16, "vinkel": 16},
+        {"typ": "vagg", "x": 272, "y": 80, "b": 16, "h": 150},
+        {"typ": "vagg", "x": 230, "y": 370, "b": 200, "h": 16, "vinkel": -20},
+        {"typ": "korg", "x": 340, "y": 590, "b": 220, "h": 70},
+        {"typ": "knapp", "x": 340, "y": 590, "b": 120, "oppnar": "f"},
+        {"typ": "vagg", "x": 620, "y": 537, "b": 40, "h": 100},
+        {"typ": "vagg", "x": 900, "y": 537, "b": 40, "h": 100},
+        {"typ": "gunga", "x": 760, "y": 440, "b": 300, "vinkel": -15},
+        {"typ": "vagg", "x": 603, "y": 455, "b": 12, "h": 36},
+        {"typ": "boll", "x": 632, "y": 444},
+        {"typ": "lucka", "id": "f", "x": 880, "y": 70, "b": 80, "h": 12},
+        {"typ": "lada", "x": 880, "y": 39, "b": 50, "h": 50, "tung": true},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 220, "y": 260, "vinkel": 10},
+        {"typ": "kort", "x": 640, "y": 315, "vinkel": 45}
+      ]
+    },
+    {
+      "id": "rundturen",
+      "namn": "Rundturen",
+      "tips": "Bollen rullar rakt över den stängda korgen. Knappen långt där nere öppnar locket. Skicka tillbaka bollen!",
+      "delar": {"fjader": 1, "planka": 1, "kort": 1},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "boll", "x": 50, "y": 170},
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 142, "y": 226, "b": 252, "h": 16, "vinkel": 11},
+        {"typ": "korg", "x": 340, "y": 330, "b": 120, "h": 70},
+        {"typ": "lucka", "id": "k", "x": 340, "y": 254, "b": 150, "h": 12},
+        {"typ": "vagg", "x": 478, "y": 262, "b": 126, "h": 16, "vinkel": 6},
+        {"typ": "vagg", "x": 840, "y": 476, "b": 290, "h": 16, "vinkel": 8},
+        {"typ": "knapp", "x": 850, "y": 471, "b": 50, "oppnar": "k"},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 650, "y": 410, "vinkel": 10},
+        {"typ": "fjader", "x": 930, "y": 470, "vinkel": -35}
+      ]
+    },
+    {
+      "id": "studsroren",
+      "namn": "Studsrören",
+      "tips": "Bollen studsar upp och ner i röret i all evighet. Kan du få ut den genom fönstret?",
+      "delar": {"kort": 2, "planka": 1},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "boll", "x": 40, "y": 300},
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 90, "y": 420, "b": 180, "h": 16, "vinkel": 30},
+        {"typ": "vagg", "x": 165, "y": 195, "b": 14, "h": 360},
+        {"typ": "vagg", "x": 245, "y": 150, "b": 14, "h": 180},
+        {"typ": "vagg", "x": 245, "y": 470, "b": 14, "h": 220},
+        {"typ": "fjader", "x": 205, "y": 572, "vinkel": 0},
+        {"typ": "vagg", "x": 205, "y": 588, "b": 90, "h": 12},
+        {"typ": "vagg", "x": 470, "y": 470, "b": 240, "h": 16, "vinkel": 25},
+        {"typ": "vagg", "x": 585, "y": 215, "b": 14, "h": 410},
+        {"typ": "vagg", "x": 665, "y": 130, "b": 14, "h": 140},
+        {"typ": "vagg", "x": 665, "y": 440, "b": 14, "h": 320},
+        {"typ": "fjader", "x": 625, "y": 572, "vinkel": 0},
+        {"typ": "vagg", "x": 625, "y": 588, "b": 90, "h": 12},
+        {"typ": "vagg", "x": 830, "y": 480, "b": 300, "h": 240},
+        {"typ": "korg", "x": 832, "y": 360, "b": 274, "h": 60},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "kort", "x": 190, "y": 295, "vinkel": -45},
+        {"typ": "kort", "x": 620, "y": 215, "vinkel": -45}
+      ]
+    },
+    {
+      "id": "gungbron",
+      "namn": "Gungbron",
+      "tips": "Bron vippar när bollen kommer över mitten, men bara om bollen har fart. Knappen på andra sidan släpper nästa boll.",
+      "delar": {"band": 1, "planka": 2},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "boll", "x": 120, "y": 195.28031474915326},
+        {"typ": "boll", "x": 120, "y": 140.28031474915326},
+        {"typ": "lucka", "id": "b", "x": 120, "y": 164.28031474915326, "b": 60, "h": 12},
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 154, "y": 248.28031474915326, "b": 268, "h": 16},
+        {"typ": "gunga", "x": 410, "y": 240, "b": 240, "vinkel": -3},
+        {"typ": "vagg", "x": 285, "y": 276.28031474915326, "b": 14, "h": 40},
+        {"typ": "vagg", "x": 535, "y": 276.28031474915326, "b": 14, "h": 40},
+        {"typ": "vagg", "x": 566, "y": 248.28031474915326, "b": 68, "h": 16},
+        {"typ": "knapp", "x": 625, "y": 250.28031474915326, "b": 50, "oppnar": "b"},
+        {"typ": "vagg", "x": 675, "y": 248.28031474915326, "b": 50, "h": 16},
+        {"typ": "korg", "x": 470, "y": 590, "b": 220, "h": 80},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "band", "x": 140, "y": 231.28031474915326, "vinkel": 0},
+        {"typ": "planka", "x": 730, "y": 340, "vinkel": -25}
+      ]
+    },
+    {
+      "id": "vaningarna",
+      "namn": "Våningarna",
+      "tips": "Varje knapp öppnar ett golv för bollen i tornet. Tryck på alla tre!",
+      "delar": {"planka": 1, "band": 1, "kort": 1},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "boll", "x": 40, "y": 50},
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 180, "y": 112, "b": 320, "h": 16, "vinkel": 8},
+        {"typ": "knapp", "x": 240, "y": 118, "b": 50, "oppnar": "v1"},
+        {"typ": "vagg", "x": 580, "y": 290, "b": 300, "h": 16, "vinkel": -8},
+        {"typ": "vagg", "x": 736, "y": 245, "b": 14, "h": 70},
+        {"typ": "knapp", "x": 560, "y": 288, "b": 50, "oppnar": "v2"},
+        {"typ": "vagg", "x": 230, "y": 445, "b": 430, "h": 16, "vinkel": 5},
+        {"typ": "vagg", "x": 372, "y": 355, "b": 14, "h": 80},
+        {"typ": "vagg", "x": 580, "y": 518, "b": 40, "h": 16},
+        {"typ": "knapp", "x": 625, "y": 520, "b": 50, "oppnar": "v3"},
+        {"typ": "vagg", "x": 670, "y": 518, "b": 40, "h": 16},
+        {"typ": "boll", "x": 850, "y": 72},
+        {"typ": "vagg", "x": 775, "y": 255, "b": 14, "h": 390},
+        {"typ": "vagg", "x": 925, "y": 255, "b": 14, "h": 390},
+        {"typ": "lucka", "id": "v1", "x": 850, "y": 100, "b": 136, "h": 12},
+        {"typ": "lucka", "id": "v2", "x": 850, "y": 240, "b": 136, "h": 12},
+        {"typ": "lucka", "id": "v3", "x": 850, "y": 380, "b": 136, "h": 12},
+        {"typ": "korg", "x": 835, "y": 590, "b": 270, "h": 70},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 380, "y": 200, "vinkel": 20},
+        {"typ": "kort", "x": 490, "y": 480, "vinkel": 10}
+      ]
+    },
+    {
+      "id": "kolven",
+      "namn": "Kolven",
+      "tips": "Hissen trycker upp lådan mot knappen i taket. Men först måste någon starta hissen!",
+      "delar": {"planka": 2, "kort": 1},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "boll", "x": 950, "y": 60},
+        {"typ": "vagg", "x": 870, "y": 100, "b": 220, "h": 16, "vinkel": -12},
+        {"typ": "vagg", "x": 705, "y": 90, "b": 14, "h": 110},
+        {"typ": "vagg", "x": 540, "y": 358, "b": 170, "h": 16, "vinkel": -5},
+        {"typ": "vagg", "x": 632, "y": 312, "b": 14, "h": 90},
+        {"typ": "knapp", "x": 540, "y": 362, "b": 70, "oppnar": "h"},
+        {"typ": "lucka", "id": "g", "x": 453, "y": 312, "b": 12, "h": 80},
+        {"typ": "vagg", "x": 380, "y": 450, "b": 200, "h": 16, "vinkel": 15},
+        {"typ": "korg", "x": 294, "y": 590, "b": 176, "h": 70},
+        {"typ": "hiss", "x": 120, "y": 520, "b": 110, "dy": -250, "tid": 3, "vantar": "h"},
+        {"typ": "lada", "x": 120, "y": 492, "b": 40, "h": 40},
+        {"typ": "vagg", "x": 120, "y": 208, "b": 160, "h": 16},
+        {"typ": "knapp", "x": 120, "y": 226, "b": 90, "oppnar": "g"},
+        {"typ": "vagg", "x": 57, "y": 390, "b": 14, "h": 250},
+        {"typ": "vagg", "x": 183, "y": 390, "b": 14, "h": 250},
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 705, "y": 230, "vinkel": -20},
+        {"typ": "planka", "x": 400, "y": 420, "vinkel": -30}
+      ]
+    },
+    {
+      "id": "plogen",
+      "namn": "Plogen",
+      "tips": "Två bollar ligger stilla på hyllan. Öppna grinden så kommer den tunga lådan och knuffar dem!",
+      "delar": {"planka": 2, "kort": 1},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "boll", "x": 960, "y": 60},
+        {"typ": "vagg", "x": 880, "y": 100, "b": 200, "h": 16, "vinkel": -12},
+        {"typ": "vagg", "x": 722, "y": 90, "b": 14, "h": 110},
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "band", "x": 170, "y": 200, "b": 300},
+        {"typ": "lada", "x": 70, "y": 166, "b": 50, "h": 50, "tung": true},
+        {"typ": "lucka", "id": "g", "x": 115, "y": 160, "b": 12, "h": 64},
+        {"typ": "vagg", "x": 445, "y": 200, "b": 250, "h": 18},
+        {"typ": "boll", "x": 400, "y": 173},
+        {"typ": "boll", "x": 500, "y": 173},
+        {"typ": "korg", "x": 400, "y": 590, "b": 200, "h": 80},
+        {"typ": "knapp", "x": 400, "y": 590, "b": 170, "oppnar": "g"},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 720, "y": 240, "vinkel": -30},
+        {"typ": "kort", "x": 620, "y": 350, "vinkel": -30}
+      ]
+    },
+    {
+      "id": "dubbellaset",
+      "namn": "Dubbellåset",
+      "tips": "Korgen har två lock. Varje boll har en egen knapp. Båda måste tryckas!",
+      "delar": {"band": 1, "fjader": 1, "planka": 1},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "boll", "x": 40, "y": 60},
+        {"typ": "boll", "x": 960, "y": 60},
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 110, "y": 100, "b": 180, "h": 16, "vinkel": 10},
+        {"typ": "vagg", "x": 250, "y": 95, "b": 14, "h": 110},
+        {"typ": "vagg", "x": 150, "y": 288, "b": 260, "h": 16},
+        {"typ": "knapp", "x": 325, "y": 290, "b": 90, "oppnar": "a"},
+        {"typ": "vagg", "x": 890, "y": 100, "b": 180, "h": 16, "vinkel": -10},
+        {"typ": "vagg", "x": 750, "y": 95, "b": 14, "h": 110},
+        {"typ": "vagg", "x": 800, "y": 412, "b": 180, "h": 16, "vinkel": 8},
+        {"typ": "knapp", "x": 770, "y": 404, "b": 50, "oppnar": "b"},
+        {"typ": "vagg", "x": 700, "y": 330, "b": 16, "h": 180},
+        {"typ": "vagg", "x": 325, "y": 420, "b": 190, "h": 16, "vinkel": 35},
+        {"typ": "vagg", "x": 675, "y": 420, "b": 190, "h": 16, "vinkel": -35},
+        {"typ": "lucka", "id": "a", "x": 500, "y": 494, "b": 220, "h": 10},
+        {"typ": "lucka", "id": "b", "x": 500, "y": 482, "b": 220, "h": 10},
+        {"typ": "korg", "x": 500, "y": 590, "b": 180, "h": 90}
+      ],
+      "losning": [
+        {"typ": "band", "x": 200, "y": 271, "vinkel": 0},
+        {"typ": "fjader", "x": 880, "y": 395, "vinkel": -35}
+      ]
+    },
+    {
+      "id": "studskedjan",
+      "namn": "Studskedjan",
+      "tips": "Studsa upp bollen till knappen i taket. Då faller lådan på gungan och nästa boll flyger!",
+      "delar": {"fjader": 1, "kort": 1, "planka": 1},
+      "stjarnor": [2, 3],
+      "foremal": [
+        {"typ": "boll", "x": 50, "y": 60},
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 110, "y": 100, "b": 190, "h": 16, "vinkel": 10},
+        {"typ": "vagg", "x": 250, "y": 95, "b": 14, "h": 110},
+        {"typ": "vagg", "x": 370, "y": 40, "b": 320, "h": 16},
+        {"typ": "knapp", "x": 375, "y": 58, "b": 290, "oppnar": "f"},
+        {"typ": "korg", "x": 380, "y": 590, "b": 240, "h": 80},
+        {"typ": "vagg", "x": 514, "y": 295, "b": 14, "h": 450},
+        {"typ": "korg", "x": 560, "y": 590, "b": 66, "h": 80},
+        {"typ": "vagg", "x": 620, "y": 537, "b": 40, "h": 100},
+        {"typ": "vagg", "x": 900, "y": 537, "b": 40, "h": 100},
+        {"typ": "gunga", "x": 760, "y": 440, "b": 300, "vinkel": -15},
+        {"typ": "vagg", "x": 603, "y": 455, "b": 12, "h": 36},
+        {"typ": "boll", "x": 632, "y": 444},
+        {"typ": "lucka", "id": "f", "x": 880, "y": 70, "b": 80, "h": 12},
+        {"typ": "lada", "x": 880, "y": 39, "b": 50, "h": 50, "tung": true},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "fjader", "x": 230, "y": 405, "vinkel": 14},
+        {"typ": "kort", "x": 640, "y": 315, "vinkel": 40}
+      ]
+    },
+    {
+      "id": "stafetten",
+      "namn": "Stafetten",
+      "tips": "Tre bollar springer stafett. Varje boll trycker på en knapp som släpper nästa boll.",
+      "delar": {"planka": 1, "band": 1, "fjader": 1, "kort": 1},
+      "stjarnor": [3, 4],
+      "foremal": [
+        {"typ": "boll", "x": 40, "y": 60},
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 140, "y": 100, "b": 220, "h": 16, "vinkel": 12},
+        {"typ": "vagg", "x": 355, "y": 148, "b": 50, "h": 16},
+        {"typ": "knapp", "x": 410, "y": 150, "b": 60, "oppnar": "b"},
+        {"typ": "vagg", "x": 510, "y": 148, "b": 120, "h": 16},
+        {"typ": "boll", "x": 870, "y": 150},
+        {"typ": "lucka", "id": "b", "x": 870, "y": 178, "b": 90, "h": 12},
+        {"typ": "vagg", "x": 860, "y": 330, "b": 240, "h": 16},
+        {"typ": "knapp", "x": 690, "y": 332, "b": 100, "oppnar": "c"},
+        {"typ": "boll", "x": 150, "y": 270},
+        {"typ": "lucka", "id": "c", "x": 150, "y": 298, "b": 90, "h": 12},
+        {"typ": "vagg", "x": 160, "y": 575, "b": 300, "h": 16},
+        {"typ": "vagg", "x": 645, "y": 195, "b": 14, "h": 160},
+        {"typ": "vagg", "x": 360, "y": 430, "b": 140, "h": 16, "vinkel": 30},
+        {"typ": "vagg", "x": 680, "y": 430, "b": 140, "h": 16, "vinkel": -30},
+        {"typ": "korg", "x": 520, "y": 590, "b": 200, "h": 80},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 300, "y": 140, "vinkel": 5},
+        {"typ": "band", "x": 900, "y": 313, "vinkel": 0, "vand": true},
+        {"typ": "fjader", "x": 170, "y": 515, "vinkel": 30}
+      ]
+    },
+    {
+      "id": "rullverket",
+      "namn": "Rullverket",
+      "tips": "Den stora finalen! Tre bollar, en lång kedja. Allt du lärt dig behövs nu.",
+      "delar": {"planka": 2, "kort": 1, "motor": 1, "fjader": 1},
+      "stjarnor": [3, 4],
+      "foremal": [
+        {"typ": "boll", "x": 960, "y": 50},
+        {"typ": "vagg", "x": 880, "y": 95, "b": 200, "h": 16, "vinkel": -12},
+        {"typ": "vagg", "x": 720, "y": 85, "b": 14, "h": 110},
+        {"typ": "vagg", "x": 590, "y": 265, "b": 160, "h": 16, "vinkel": -8},
+        {"typ": "knapp", "x": 600, "y": 260, "b": 50, "oppnar": "L"},
+        {"typ": "vagg", "x": 620, "y": 537, "b": 40, "h": 100},
+        {"typ": "vagg", "x": 900, "y": 537, "b": 40, "h": 100},
+        {"typ": "gunga", "x": 760, "y": 440, "b": 300, "vinkel": -15},
+        {"typ": "vagg", "x": 603, "y": 455, "b": 12, "h": 36},
+        {"typ": "boll", "x": 632, "y": 444},
+        {"typ": "lucka", "id": "L", "x": 880, "y": 290, "b": 80, "h": 12},
+        {"typ": "lada", "x": 880, "y": 259, "b": 50, "h": 50, "tung": true},
+        {"typ": "korg", "x": 430, "y": 590, "b": 300, "h": 80},
+        {"typ": "knapp", "x": 430, "y": 590, "b": 200, "oppnar": "H"},
+        {"typ": "boll", "x": 80, "y": 512},
+        {"typ": "hiss", "x": 80, "y": 540, "b": 80, "dy": -340, "tid": 3, "vantar": "H"},
+        {"typ": "vagg", "x": 30, "y": 360, "b": 14, "h": 400},
+        {"typ": "vagg", "x": 130, "y": 400, "b": 14, "h": 320},
+        {"typ": "vagg", "x": 230, "y": 205, "b": 200, "h": 16, "vinkel": 4},
+        {"typ": "vagg", "x": 10, "y": 300, "b": 20, "h": 600},
+        {"typ": "vagg", "x": 990, "y": 300, "b": 20, "h": 600}
+      ],
+      "losning": [
+        {"typ": "planka", "x": 740, "y": 205, "vinkel": -25},
+        {"typ": "kort", "x": 640, "y": 315, "vinkel": 40},
+        {"typ": "motor", "x": 80, "y": 135, "vinkel": 0, "vand": true}
+      ]
     }
   ]
 }

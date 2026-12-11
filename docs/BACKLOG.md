@@ -20,7 +20,7 @@
 - Snäpp till rutnätet för de yngsta.
 
 ## Fler banor
-- Banor 61–75.
+- Banor 91–105.
 - Kastaren (bana 14) är den minst förlåtande av banorna 11–20. Gör landningen bredare om barnen kör fast.
 
 ## Teman
@@ -32,3 +32,5 @@
 - Dubbelhoppet (bana 33) och Två korgar (bana 28) är de minst förlåtande av banorna 21–35. Gör dem lättare om barnen kör fast.
 - Gungkastet (bana 43) och Mästerverket (bana 45) är de minst förlåtande av banorna 36–45. Gör dem lättare om barnen kör fast.
 - Två hissar (bana 59) och Runt kvarnen (bana 57) är de minst förlåtande av banorna 46–60. Gör dem lättare om barnen kör fast.
+- Takhjulet (bana 73) och Lådhissen (bana 69) är de minst förlåtande av banorna 61–75, och Rullverket (bana 90) och Lådkastet (bana 80) av banorna 76–90. Gör dem lättare om barnen kör fast.
+- Flera banor i 61–70 har en lättare lösning med en enda del än den avsedda, till exempel Skjutaren (63), där vikten kan släppas rakt på bollen. Det gör inget, men de blir lättare att få tre stjärnor på.
